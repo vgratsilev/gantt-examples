@@ -27,7 +27,7 @@ const initialEvents: SchedulerEvent[] = [
 export default function MuiTimelineExample() {
   const [events, setEvents] = useState(initialEvents)
   const [preset, setPreset] = useState<EventTimelinePremiumPreset>('dayAndHour')
-  return <div className="native-chart mui-timeline-demo"><div className="demo-note"><span>Строка «Источник питания» содержит бронь на 15 минут; родительские интервалы заданы вручную</span><label>Масштаб: <select value={preset} onChange={event => setPreset(event.target.value as EventTimelinePremiumPreset)}><option value="dayAndHour">Часы</option><option value="dayAndMonth">Дни</option><option value="dayAndWeek">Недели</option><option value="monthAndYear">Месяцы</option><option value="year">Годы</option></select></label></div><div className="mui-timeline-box"><EventTimelinePremium
+  return <div className="native-chart mui-timeline-demo" data-preset={preset}><div className="demo-note"><span>Строка «Источник питания» содержит бронь на 15 минут; родительские интервалы заданы вручную</span><label>Масштаб: <select value={preset} onChange={event => setPreset(event.target.value as EventTimelinePremiumPreset)}><option value="dayAndHour">Часы</option><option value="dayAndMonth">Дни</option><option value="dayAndWeek">Недели</option><option value="monthAndYear">Месяцы</option><option value="year">Годы</option></select></label></div><div className="mui-timeline-box"><EventTimelinePremium
     resources={resources} events={events} onEventsChange={setEvents}
     defaultVisibleDate={demoDate} defaultPreferences={defaultPreferences} preset={preset} onPresetChange={setPreset} resourceColumnLabel="Ресурсы"
   /></div></div>

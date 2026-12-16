@@ -7,3 +7,18 @@
 .mui-timeline-demo .mui-demo-partial {
   opacity: 0.55;
 }
+
+.mui-timeline-demo .MuiEventTimeline-eventsCell {
+  --grid-line-step: var(--unit-width);
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent calc(var(--grid-line-step) - 1px),
+    rgba(0, 0, 0, 0.12) calc(var(--grid-line-step) - 1px),
+    rgba(0, 0, 0, 0.12) var(--grid-line-step)
+  );
+}
+
+.mui-timeline-demo[data-preset="dayAndHour"] .MuiEventTimeline-eventsCell {
+  --grid-line-step: calc(var(--unit-width) / 4);
+}
