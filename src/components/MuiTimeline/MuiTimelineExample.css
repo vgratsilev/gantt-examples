@@ -1,0 +1,9 @@
+.mui-timeline-box {
+  height: 440px;
+  width: 100%;
+  overflow: auto;
+}
+
+.mui-timeline-demo .mui-demo-partial {
+  opacity: 0.55;
+}

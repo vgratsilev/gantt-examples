@@ -1,0 +1,41 @@
+{
+  "name": "gantt-examples",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@daypilot/daypilot-lite-react": "^6.4.0",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^9.6.0",
+    "@mui/material": "^9.6.0",
+    "@mui/x-license": "^9.19.0",
+    "@mui/x-scheduler-premium": "^9.0.0-beta.17",
+    "@roadline/core": "^0.2.0",
+    "@roadline/react": "^0.2.0",
+    "@roadline/styles": "^0.2.0",
+    "dayjs": "^1.11.23",
+    "react": "^19.3.1",
+    "react-big-schedule": "^10.2.1",
+    "react-calendar-timeline": "^0.30.0-beta.4",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "resource-scheduler": "^1.6.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.97.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.3"
+  }
+}
