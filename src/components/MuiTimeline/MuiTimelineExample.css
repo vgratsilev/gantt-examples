@@ -10,15 +10,62 @@
 
 .mui-timeline-demo .MuiEventTimeline-eventsCell {
   --grid-line-step: var(--unit-width);
-  background-image: repeating-linear-gradient(
-    to right,
-    transparent 0,
-    transparent calc(var(--grid-line-step) - 1px),
-    rgba(0, 0, 0, 0.12) calc(var(--grid-line-step) - 1px),
-    rgba(0, 0, 0, 0.12) var(--grid-line-step)
-  );
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.12) 1px, transparent 1px);
+  background-size: var(--grid-line-step) 100%;
+  background-repeat: repeat-x;
 }
 
 .mui-timeline-demo[data-preset="dayAndHour"] .MuiEventTimeline-eventsCell {
   --grid-line-step: calc(var(--unit-width) / 4);
+}
+
+.mui-timeline-demo[data-preset="dayAndHour"] .MuiEventTimeline-headerCell[data-unit="hour"] {
+  position: relative;
+  height: 36px;
+}
+
+.mui-timeline-demo[data-preset="dayAndHour"] .MuiEventTimeline-headerCell[data-hour] .MuiEventTimeline-headerCellLabel,
+.mui-timeline-demo[data-preset="dayAndHour"] .MuiEventTimeline-headerCell[data-hour]::before,
+.mui-timeline-demo[data-preset="dayAndHour"] .MuiEventTimeline-headerCell[data-hour]::after,
+.mui-timeline-demo[data-preset="dayAndHour"] .MuiEventTimeline-headerCell[data-hour] .MuiEventTimeline-headerCellLabel::after {
+  position: absolute;
+  top: 0;
+  width: 25%;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mui-timeline-demo[data-preset="dayAndHour"] .MuiEventTimeline-headerCell[data-hour] .MuiEventTimeline-headerCellLabel {
+  left: -12.5%;
+}
+
+.mui-timeline-demo[data-preset="dayAndHour"] .MuiEventTimeline-headerCell[data-hour]::before {
+  content: attr(data-hour) ":15";
+  left: 12.5%;
+}
+
+.mui-timeline-demo[data-preset="dayAndHour"] .MuiEventTimeline-headerCell[data-hour]::after {
+  content: attr(data-hour) ":30";
+  left: 37.5%;
+}
+
+.mui-timeline-demo[data-preset="dayAndHour"] .MuiEventTimeline-headerCell[data-hour] .MuiEventTimeline-headerCellLabel::after {
+  content: attr(data-hour) ":45";
+  top: 0;
+  left: 300%;
+  width: 100%;
+}
+
+/* Keep the first label inside the clipped header without moving the 45-minute label. */
+.mui-timeline-demo[data-preset="dayAndHour"] .MuiEventTimeline-headerCell[data-hour][data-index="0"] .MuiEventTimeline-headerCellLabel {
+  left: 0;
+  justify-content: flex-start;
+  padding-left: 4px;
+}
+
+.mui-timeline-demo[data-preset="dayAndHour"] .MuiEventTimeline-headerCell[data-hour][data-index="0"] .MuiEventTimeline-headerCellLabel::after {
+  left: 250%;
 }
