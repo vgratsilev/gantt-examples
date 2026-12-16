@@ -4,6 +4,7 @@ import resourceSchedulerDocument from '../docs/resource-scheduler-improvements.m
 import calendarTimelineDocument from '../docs/react-calendar-timeline-improvements.md?raw'
 import roadlineDocument from '../docs/roadline-improvements.md?raw'
 import muiTimelineDocument from '../docs/mui-x-timeline-improvements.md?raw'
+import solutionIds from './solutionIds.json'
 
 export const criteria = [
   { id: 'timeline', title: 'Таймлайн' },
@@ -37,7 +38,7 @@ export type Solution = {
 
 export const solutions: Solution[] = [
   {
-    id: 'daypilot', number: '01', name: 'DayPilot Lite', packageName: '@daypilot/daypilot-lite-react',
+    id: solutionIds.daypilot, number: '01', name: 'DayPilot Lite', packageName: '@daypilot/daypilot-lite-react',
     description: 'Готовый планировщик с деревом ресурсов и горизонтальной шкалой.', tag: 'ГОТОВЫЙ SCHEDULER',
     repository: 'https://github.com/DayPilotCode/daypilot-react-scheduler-open-source', repositoryLabel: 'Репозиторий примера', documentation: 'https://doc.daypilot.org/scheduler/react/', document: daypilotDocument,
     assessment: {
@@ -56,7 +57,7 @@ export const solutions: Solution[] = [
     },
   },
   {
-    id: 'big-schedule', number: '02', name: 'React Big Schedule', packageName: 'react-big-schedule',
+    id: solutionIds.bigSchedule, number: '02', name: 'React Big Schedule', packageName: 'react-big-schedule',
     description: 'Планировщик ресурсов с несколькими масштабами и вложенными строками.', tag: 'ГОТОВЫЙ SCHEDULER',
     repository: 'https://github.com/ansulagrawal/react-big-schedule', documentation: 'https://react-big-schedule.ansulagrawal.com/docs', document: bigScheduleDocument,
     assessment: {
@@ -75,7 +76,7 @@ export const solutions: Solution[] = [
     },
   },
   {
-    id: 'resource-scheduler', number: '03', name: 'Resource Scheduler', packageName: 'resource-scheduler',
+    id: solutionIds.resourceScheduler, number: '03', name: 'Resource Scheduler', packageName: 'resource-scheduler',
     description: 'Компонент бронирования с группировкой ресурсов и выбором масштаба.', tag: 'РЕСУРСНЫЙ КАЛЕНДАРЬ',
     repository: 'https://github.com/mdobaid311/resource-scheduler', documentation: 'https://resource-scheduler-docs.vercel.app/', document: resourceSchedulerDocument,
     assessment: {
@@ -94,7 +95,7 @@ export const solutions: Solution[] = [
     },
   },
   {
-    id: 'calendar-timeline', number: '04', name: 'React Calendar Timeline', packageName: 'react-calendar-timeline',
+    id: solutionIds.calendarTimeline, number: '04', name: 'React Calendar Timeline', packageName: 'react-calendar-timeline',
     description: 'Гибкий таймлайн, на котором дерево ресурсов построено отдельно.', tag: 'ГИБКИЙ ТАЙМЛАЙН',
     repository: 'https://github.com/namespace-ee/react-calendar-timeline', documentation: 'https://github.com/namespace-ee/react-calendar-timeline#readme', document: calendarTimelineDocument,
     assessment: {
@@ -113,7 +114,7 @@ export const solutions: Solution[] = [
     },
   },
   {
-    id: 'roadline', number: '05', name: 'Roadline', packageName: '@roadline/react',
+    id: solutionIds.roadline, number: '05', name: 'Roadline', packageName: '@roadline/react',
     description: 'Headless-таймлайн с вложенными группами и собственным управлением масштабом.', tag: 'HEADLESS',
     repository: 'https://github.com/ruslankriklivyy/roadline', documentation: 'https://github.com/ruslankriklivyy/roadline#readme', document: roadlineDocument,
     assessment: {
@@ -132,7 +133,7 @@ export const solutions: Solution[] = [
     },
   },
   {
-    id: 'mui-timeline', number: '06', name: 'MUI X Event Timeline', packageName: '@mui/x-scheduler-premium',
+    id: solutionIds.muiTimeline, number: '06', name: 'MUI X Event Timeline', packageName: '@mui/x-scheduler-premium',
     description: 'Premium-таймлайн MUI с вложенными ресурсами и редактированием событий.', tag: 'PREMIUM · PREVIEW',
     repository: 'https://github.com/mui/mui-x', documentation: 'https://mui.com/x/react-scheduler/', document: muiTimelineDocument,
     assessment: {
