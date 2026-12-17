@@ -35,13 +35,13 @@ function SolutionLinks({ solution }: { solution: Solution }) {
   </nav>
 }
 
-function Layout({ children }: { children: ReactNode }) {
+function Layout({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
   return <div className="app-shell">
     <header className="topbar">
       <a className="brand" href={sitePath()}><span className="brand-mark">▦</span> <span>RESOURCE<span className="brand-light"> / </span>LAB</span></a>
       <nav className="header-links" aria-label="Разделы сайта"><a href={sitePath()}>Примеры</a><a href={sitePath('comparison/')}>Сравнение</a></nav>
     </header>
-    <main id="top" className="main">{children}</main>
+    <main id="top" className={wide ? "main main--wide" : "main"}>{children}</main>
     <footer className="footer"><span>ПРОТОТИПЫ ДЛЯ СРАВНЕНИЯ</span><a href="#top">НАВЕРХ ↑</a></footer>
   </div>
 }
@@ -83,10 +83,9 @@ function ComparisonPage() {
   return <div className="content-page comparison-page">
     <Breadcrumbs current="Сравнение" />
     <div className="page-heading"><div><span className="section-label">ВСЕ РЕШЕНИЯ</span><h1>Сравнение диаграмм</h1><p>Шесть вариантов по единым критериям. Подробное описание каждого решения доступно по ссылке в таблице.</p></div></div>
-    <div className="comparison-instruction">На узком экране таблицу можно прокручивать по горизонтали <span aria-hidden="true">↔</span></div>
-    <div className="comparison-scroll" role="region" aria-label="Сравнительная таблица диаграмм" tabIndex={0}>
+    <div className="comparison-scroll">
       <table className="comparison-table"><thead><tr><th scope="col">Критерий</th>{solutions.map(solution => <th scope="col" key={solution.id}><span>{solution.number}</span><a href={sitePath(`examples/${solution.id}/`)}>{solution.name} <span aria-hidden="true">↗</span></a></th>)}</tr></thead>
-        <tbody>{criteria.map((criterion, index) => <tr key={criterion.id}><th scope="row"><span>{String(index + 1).padStart(2, '0')}</span>{criterion.title}</th>{solutions.map(solution => <td key={solution.id}>{solution.assessment[criterion.id]}</td>)}</tr>)}</tbody>
+        <tbody>{criteria.map((criterion, index) => <tr key={criterion.id}><th scope="row"><span>{String(index + 1).padStart(2, '0')}</span>{criterion.title}</th>{solutions.map(solution => <td key={solution.id}><a className="comparison-cell-label" href={sitePath(`examples/${solution.id}/`)}>{solution.name} <span aria-hidden="true">↗</span></a>{solution.assessment[criterion.id]}</td>)}</tr>)}</tbody>
       </table>
     </div>
     <section className="comparison-recommendation" aria-labelledby="recommendation-title">
@@ -110,7 +109,7 @@ function App() {
   else if (path === '/comparison') page = <ComparisonPage />
   else if (solution) page = <SolutionPage solution={solution} />
   else page = <div className="content-page"><Breadcrumbs current="Страница не найдена" /><div className="page-heading"><h1>Страница не найдена</h1><p><a href={sitePath()}>Вернуться к примерам</a></p></div></div>
-  return <Layout>{page}</Layout>
+  return <Layout wide={path === '/comparison'}>{page}</Layout>
 }
 
 export default App
